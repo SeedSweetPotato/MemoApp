@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 240 10% 3.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 10% 3.9%;
+  --primary: 240 5.9% 10%;
+  --primary-foreground: 0 0% 98%;
+  --muted: 240 4.8% 95.9%;
+  --muted-foreground: 240 3.8% 46.1%;
+  --accent: 240 4.8% 95.9%;
+  --accent-foreground: 240 5.9% 10%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 240 5.9% 90%;
+  --input: 240 5.9% 90%;
+  --ring: 240 5.9% 10%;
+  --radius: 0.5rem;
+
+  --sidebar-bg: 240 5% 96%;
+  --sidebar-fg: 240 10% 3.9%;
+  --sidebar-hover: 240 5% 90%;
+  --sidebar-active: 220 90% 56%;
+}
+
+.dark {
+  --background: 240 10% 8%;
+  --foreground: 0 0% 95%;
+  --card: 240 10% 10%;
+  --card-foreground: 0 0% 95%;
+  --primary: 0 0% 98%;
+  --primary-foreground: 240 5.9% 10%;
+  --muted: 240 4% 16%;
+  --muted-foreground: 240 5% 64.9%;
+  --accent: 240 4% 16%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 62% 50%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 240 4% 20%;
+  --input: 240 4% 20%;
+  --ring: 240 5% 84%;
+
+  --sidebar-bg: 240 8% 12%;
+  --sidebar-fg: 0 0% 95%;
+  --sidebar-hover: 240 4% 18%;
+  --sidebar-active: 220 90% 56%;
+}
+
+* {
+  border-color: hsl(var(--border));
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  -webkit-font-smoothing: antialiased;
+  font-family:
+    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Pretendard', sans-serif;
+}
+
+body {
+  /* iOS Safari 자동 줌인 방지: 모든 입력 16px 이상 */
+  font-size: 16px;
+}
+
+input,
+textarea,
+select,
+.cm-content {
+  font-size: 16px;
+}
+
+.app-root {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.safe-x {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Tap target 44x44 보장 */
+.tap {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* CodeMirror 호스트 */
+.cm-host {
+  height: 100%;
+  min-height: 0;
+}
+.cm-host .cm-editor {
+  height: 100%;
+}
+.cm-host .cm-scroller {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  line-height: 1.6;
+}
+
+/* 마크다운 프리뷰 기본 스타일 */
+.prose-mini {
+  line-height: 1.7;
+  word-break: break-word;
+}
+.prose-mini h1 { font-size: 1.875rem; font-weight: 700; margin: 1.2em 0 0.5em; }
+.prose-mini h2 { font-size: 1.5rem; font-weight: 700; margin: 1em 0 0.4em; border-bottom: 1px solid hsl(var(--border)); padding-bottom: 0.2em; }
+.prose-mini h3 { font-size: 1.25rem; font-weight: 600; margin: 0.9em 0 0.3em; }
+.prose-mini p { margin: 0.6em 0; }
+.prose-mini ul, .prose-mini ol { padding-left: 1.5em; margin: 0.6em 0; }
+.prose-mini ul { list-style: disc; }
+.prose-mini ol { list-style: decimal; }
+.prose-mini code { background: hsl(var(--muted)); padding: 0.1em 0.35em; border-radius: 4px; font-family: ui-monospace, monospace; font-size: 0.9em; }
+.prose-mini pre { background: hsl(var(--muted)); padding: 0.8em 1em; border-radius: 6px; overflow-x: auto; }
+.prose-mini pre code { background: transparent; padding: 0; }
+.prose-mini blockquote { border-left: 3px solid hsl(var(--border)); padding-left: 0.8em; color: hsl(var(--muted-foreground)); margin: 0.6em 0; }
+.prose-mini table { border-collapse: collapse; margin: 0.6em 0; }
+.prose-mini th, .prose-mini td { border: 1px solid hsl(var(--border)); padding: 0.4em 0.7em; }
+.prose-mini th { background: hsl(var(--muted)); }
+.prose-mini a { color: hsl(220 90% 56%); text-decoration: underline; }
+.prose-mini hr { border: none; border-top: 1px solid hsl(var(--border)); margin: 1.2em 0; }
+
+.scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 4px; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    color-scheme: dark;
+  }
+}
